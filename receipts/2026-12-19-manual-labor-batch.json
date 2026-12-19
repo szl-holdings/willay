@@ -1,0 +1,58 @@
+{
+  "schema": "szl.manual_labor_batch/v1",
+  "status": "MEASURED",
+  "seat_utc": "2026-12-19T02:58:43.524Z",
+  "rail": {
+    "desktop_commander": "reachable",
+    "device": "betterwithage",
+    "ollama_api_probe": "RAIL_OK with think=false",
+    "local_gpu_mib_used": 7675,
+    "local_gpu_mib_total": 8151,
+    "resident_model_untouched": "mistral-nemo:12b"
+  },
+  "tasks": [
+    {
+      "model": "kimi-k3.1-pro:cloud",
+      "task": "WILLAY ml.py patch review",
+      "output": {
+        "verdict": "PASS",
+        "findings": []
+      },
+      "seat_adjudication": "Advisory only; seat tests remain the proof."
+    },
+    {
+      "model": "glm-5.3-flash:cloud",
+      "task": "Additional edge-case test proposals",
+      "output": [
+        "test_empty_data_raises_or_returns_gracefully",
+        "test_invalid_steps_negative_raises",
+        "test_invalid_lr_zero_or_negative_raises",
+        "test_nonfinite_loss_halts_or_raises",
+        "test_generator_input_accepted_same_as_list",
+        "test_zero_steps_returns_model_unchanged"
+      ],
+      "seat_adjudication": "Empty data, invalid steps, and nonfinite loss are already covered. Generator input, zero steps, and zero-lr no-op are valid candidates for a later test batch. Zero lr remains allowed by the current non-negative contract."
+    },
+    {
+      "model": "mistral-large-4:cloud",
+      "task": "Receipt honesty audit",
+      "output": {
+        "missing_claims": [
+          "Raw test output was not cited",
+          "MEASURED scope and issuer were not explicit",
+          "Timestamps and version identifiers were needed",
+          "HF block evidence was needed"
+        ],
+        "honest_limits": [
+          "Summary alone cannot prove test outcomes or absence claims"
+        ]
+      },
+      "seat_adjudication": "Accepted. Raw test output and this batch receipt are committed to the same propose-only PR."
+    }
+  ],
+  "evidence": [
+    "receipts/2026-12-19-test-output.txt",
+    "https://github.com/szl-holdings/willay/pull/1"
+  ],
+  "contains_secrets": false
+}
