@@ -36,6 +36,23 @@ class MlTests(unittest.TestCase):
             with self.subTest(lr=lr), self.assertRaises(ValueError):
                 ml.train([0.0], DATA, steps=1, lr=lr)
 
+    def test_generator_input_matches_list_input(self):
+        expected = ml.train([0.0], DATA, steps=2, lr=0.1)
+        actual = ml.train([0.0], (row for row in DATA), steps=2, lr=0.1)
+        self.assertEqual(actual.value, expected.value)
+        self.assertEqual(actual.evidence["steps"], expected.evidence["steps"])
+
+    def test_zero_steps_returns_params_unchanged(self):
+        result = ml.train([0.0], DATA, steps=0, lr=0.1)
+        self.assertIsInstance(result, Measured)
+        self.assertEqual(result.value, [0.0])
+        self.assertEqual(result.evidence["steps"], [])
+
+    def test_zero_lr_is_noop(self):
+        result = ml.train([0.0], DATA, steps=2, lr=0.0)
+        self.assertEqual(result.value, [0.0])
+        self.assertEqual(len(result.evidence["steps"]), 2)
+
     def test_standalone_fallback_returns_outcome_object(self):
         path = Path(__file__).resolve().parents[1] / "ml.py"
         previous = sys.modules.get("willay")
