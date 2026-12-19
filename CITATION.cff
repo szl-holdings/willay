@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use WILLAY, cite it honestly."
+title: "WILLAY - the machine learning language that cannot fabricate"
+authors:
+  - family-name: Lutar
+    given-names: Stephen
+    organization: SZL Holdings
+repository-code: "https://github.com/szl-holdings/willay"
+license: Apache-2.0
+keywords:
+  - verified-language
+  - honest-types
+  - receipt-runtime
+  - machine-learning
