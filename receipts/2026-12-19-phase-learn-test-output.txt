@@ -1,0 +1,10 @@
+test_ingest_preserves_reported_claims (test_phase_learn.PhaseLearnTests.test_ingest_preserves_reported_claims) ... ok
+test_missing_rep_fields_are_unavailable (test_phase_learn.PhaseLearnTests.test_missing_rep_fields_are_unavailable) ... ok
+test_non_measured_status_is_unavailable (test_phase_learn.PhaseLearnTests.test_non_measured_status_is_unavailable) ... ok
+test_propose_two_rep_plan_is_synthetic_and_gated (test_phase_learn.PhaseLearnTests.test_propose_two_rep_plan_is_synthetic_and_gated) ... ok
+test_resume_requires_receipted_evidence (test_phase_learn.PhaseLearnTests.test_resume_requires_receipted_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK
