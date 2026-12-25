@@ -8,7 +8,7 @@ A tiny line-based language where a function declares its outcome contract:
 The transpiler emits Python source: each WILLAY function wrapped in @willay,
 the declared outcomes enforced at runtime. This is a subset, not a grammar:
 no nesting, no expressions in headers, bodies are trusted Python. The check
-is against the four outcome classes only ΓÇö it catches contract violations
+is against the four outcome classes only; it catches contract violations
 (declared Measured|Unavailable but returned Reported), not wrong measurements.
 """
 import hashlib
