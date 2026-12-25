@@ -1,0 +1,48 @@
+name: SBOM generation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sbom:
+    name: Generate SBOM
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Collect dependencies with Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+        with:
+          version: 'v0.70.0'
+          cache: 'false'
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'cyclonedx'
+          output: '${{ runner.temp }}/dependencies.cdx.json'
+          exit-code: '0'
+      - name: Test, build and verify the source inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -m unittest discover -s .github/scripts -p test_sbom.py
+          input="$RUNNER_TEMP/dependencies.cdx.json"
+          output="$RUNNER_TEMP/sbom.cdx.json"
+          python3 -I .github/scripts/sbom.py "$input" "$output"
+          python3 -I .github/scripts/sbom.py --verify "$input" "$output"
+      - name: Upload SBOM
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: sbom-cdx
+          path: ${{ runner.temp }}/sbom.cdx.json
+          if-no-files-found: error
