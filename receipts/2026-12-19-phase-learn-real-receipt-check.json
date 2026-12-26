@@ -1,0 +1,20 @@
+{
+  "schema": "szl.integration_receipt/v1",
+  "status": "MEASURED",
+  "seat_utc": "2026-12-19T03:06:20.673Z",
+  "scope": "WILLAY phase-learn receipt adapter and propose-only two-rep plan",
+  "branch": "feat/phase-learn-receipt-adapter",
+  "verification": {
+    "synthetic_tests": "5/5 passed on betterwithage",
+    "real_receipt_check": "passed: rep_count=2, training_claims=REPORTED, plan_status=PROPOSE-ONLY",
+    "source_canonical_sha256": "c5207147cdcdc09659add739a7bf8d51f2059b81020f916210055b9b16b41176",
+    "first_live_check_fail": "ModuleNotFoundError: No module named 'phase_learn' when the check script was invoked by absolute path",
+    "fix": "Set PYTHONPATH to the WILLAY repo root and reran; passed"
+  },
+  "limits": [
+    "Draft PR only; no merge",
+    "No training launch, adapter resume, deployment, promotion, or paid spend",
+    "Source training claims remain REPORTED; ingestion is MEASURED"
+  ],
+  "contains_secrets": false
+}
