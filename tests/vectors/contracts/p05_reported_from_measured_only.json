@@ -1,0 +1,8 @@
+{
+  "call": "f",
+  "expected": "REJECT",
+  "family": "provenance_label_preservation",
+  "id": "p05_reported_from_measured_only",
+  "kind": "provenance",
+  "source": "fn f() -> Measured:\n    return Reported('x')\n"
+}

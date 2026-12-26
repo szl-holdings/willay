@@ -31,7 +31,8 @@ class PhaseLearnTests(unittest.TestCase):
         self.assertTrue(all(rep["claim_status"] == "REPORTED" for rep in outcome.value["reps"]))
         evidence = json.loads(outcome.evidence)
         self.assertEqual(evidence["source_sha256"], outcome.value["source_sha256"])
-        self.assertTrue(ReceiptChain.verify(willay_module.CHAIN.export()))
+        self.assertTrue(ReceiptChain.verify(willay_module.CHAIN.export(),
+                                            willay_module.CHAIN.head))
 
     def test_non_measured_status_is_unavailable(self):
         bad = dict(RECEIPT, status="REPORTED")

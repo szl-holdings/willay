@@ -1,0 +1,9 @@
+{
+  "actual": {
+    "evidence_grounding_min": 1.0
+  },
+  "expected": "ACCEPT",
+  "family": "positive_control",
+  "id": "m05_partial_metrics_meet_floors",
+  "kind": "metrics"
+}

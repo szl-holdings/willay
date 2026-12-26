@@ -1,0 +1,7 @@
+{
+  "actual": {},
+  "expected": "REJECT",
+  "family": "empty_metrics",
+  "id": "m02_empty_metrics",
+  "kind": "metrics"
+}

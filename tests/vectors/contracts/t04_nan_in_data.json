@@ -1,0 +1,19 @@
+{
+  "data": [
+    [
+      [
+        1.0
+      ],
+      NaN
+    ]
+  ],
+  "expected": "UNAVAILABLE",
+  "family": "empty_data",
+  "id": "t04_nan_in_data",
+  "kind": "train",
+  "lr": 0.1,
+  "params": [
+    0.0
+  ],
+  "steps": 3
+}

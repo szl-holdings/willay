@@ -1,0 +1,9 @@
+{
+  "actual": {
+    "made_up_score": 1.0
+  },
+  "expected": "REJECT",
+  "family": "empty_metrics",
+  "id": "m04_unknown_metric_only",
+  "kind": "metrics"
+}

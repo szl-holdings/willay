@@ -1,0 +1,8 @@
+{
+  "call": "g",
+  "expected": "REJECT",
+  "family": "provenance_label_preservation",
+  "id": "p06_synthetic_from_measured_or_unavailable",
+  "kind": "provenance",
+  "source": "fn g() -> Measured | Unavailable:\n    return Synthetic(3.0)\n"
+}

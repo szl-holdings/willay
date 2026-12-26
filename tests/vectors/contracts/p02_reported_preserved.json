@@ -1,0 +1,8 @@
+{
+  "call": "gossip",
+  "expected": "LABEL:Reported",
+  "family": "provenance_label_preservation",
+  "id": "p02_reported_preserved",
+  "kind": "provenance",
+  "source": "fn gossip() -> Reported:\n    return Reported('heard')\n"
+}

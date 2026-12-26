@@ -1,0 +1,24 @@
+{
+  "expected": "REJECT",
+  "family": "seal_monotonicity",
+  "id": "s04_tighten_before_seal_then_loosen",
+  "kind": "seal",
+  "ops": [
+    {
+      "key": "typed_json_validity_min",
+      "op": "set",
+      "value": 0.995
+    },
+    {
+      "op": "seal"
+    },
+    {
+      "key": "typed_json_validity_min",
+      "op": "set",
+      "value": 0.991
+    },
+    {
+      "op": "check"
+    }
+  ]
+}

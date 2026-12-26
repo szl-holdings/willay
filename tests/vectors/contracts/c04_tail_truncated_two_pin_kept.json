@@ -1,0 +1,20 @@
+{
+  "chain": [
+    {
+      "function": "read_sensor",
+      "hash": "743878be036c9f4941ef97e7cfa8673376dab450c0af85c8fab5dbd31e1589f2",
+      "input_hashes": {
+        "sensor_id": "e4973d8f15475ab9be4cd6b122a940299335dd27de97038665f1cfa176dc2e88"
+      },
+      "outcome_hash": "1d66bfc893949cafa75b5b0faa3431c448273fe6bd1f6a950c8b759754dfbff8",
+      "outcome_type": "Measured",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "utc": "2026-12-26T00:00:00Z"
+    }
+  ],
+  "expected": "REJECT",
+  "family": "sealed_head_truncation",
+  "id": "c04_tail_truncated_two_pin_kept",
+  "kind": "chain",
+  "pinned_head": "2ee8728ca0f9964a0d5ebc6e044462123d4edf3f47f4bca63a8adf263cf5eefd"
+}

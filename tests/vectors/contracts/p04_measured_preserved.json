@@ -1,0 +1,8 @@
+{
+  "call": "read",
+  "expected": "LABEL:Measured",
+  "family": "positive_control",
+  "id": "p04_measured_preserved",
+  "kind": "provenance",
+  "source": "fn read() -> Measured | Unavailable:\n    return Measured(21.5)\n"
+}

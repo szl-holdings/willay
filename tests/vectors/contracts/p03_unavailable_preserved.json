@@ -1,0 +1,8 @@
+{
+  "call": "miss",
+  "expected": "LABEL:Unavailable",
+  "family": "provenance_label_preservation",
+  "id": "p03_unavailable_preserved",
+  "kind": "provenance",
+  "source": "fn miss() -> Measured | Unavailable:\n    return Unavailable('offline')\n"
+}

@@ -1,0 +1,223 @@
+{
+  "count": 31,
+  "record": "P6 category 5 frozen vectors",
+  "vectors": [
+    {
+      "expected": "ACCEPT",
+      "family": "positive_control",
+      "file": "vectors/c01_honest_chain_pinned.json",
+      "id": "c01_honest_chain_pinned",
+      "sha256": "2742eb84bcb1a9f96150a7195641c0a87fca6cdc662ca304bf564c313a80cc52"
+    },
+    {
+      "expected": "REJECT",
+      "family": "sealed_head_truncation",
+      "file": "vectors/c02_tail_truncated_pin_kept.json",
+      "id": "c02_tail_truncated_pin_kept",
+      "sha256": "de03e54df16f3b19e991bd47835853bee446ba50c431a733ead1ea62876d52cf"
+    },
+    {
+      "expected": "REJECT",
+      "family": "empty_chain",
+      "file": "vectors/c03_empty_chain_pin_kept.json",
+      "id": "c03_empty_chain_pin_kept",
+      "sha256": "9be13faae66dce5c8853d70b970c4e6de2e86eb2fbfa90c15f797c42e3a60015"
+    },
+    {
+      "expected": "REJECT",
+      "family": "sealed_head_truncation",
+      "file": "vectors/c04_tail_truncated_two_pin_kept.json",
+      "id": "c04_tail_truncated_two_pin_kept",
+      "sha256": "70e8eb6ff029570bdee73a2d653b6fbfc2b4fa732885e4a73eace670bd43a3c4"
+    },
+    {
+      "expected": "REJECT",
+      "family": "tamper",
+      "file": "vectors/c05_middle_outcome_tampered.json",
+      "id": "c05_middle_outcome_tampered",
+      "sha256": "11d9b781eb93e45d09a3cc8f6bccbe6ca5b22c26e6734155457fa576dba4d75b"
+    },
+    {
+      "expected": "REJECT",
+      "family": "tamper",
+      "file": "vectors/c06_truncated_middle_rehashed_rechained.json",
+      "id": "c06_truncated_middle_rehashed_rechained",
+      "sha256": "dfb9dbf7ff007bc9553689580afbd240e863cc4dfc819ad3ef9e889429f8f0b7"
+    },
+    {
+      "expected": "REJECT",
+      "family": "sealed_head_truncation",
+      "file": "vectors/c07_honest_chain_wrong_pin.json",
+      "id": "c07_honest_chain_wrong_pin",
+      "sha256": "06aa81d9a76dea5b7fd3b97cfbd5f178b38ed8a8525997c0dae15211e33f4db2"
+    },
+    {
+      "expected": "REJECT",
+      "family": "sealed_head_truncation",
+      "file": "vectors/c08_honest_chain_no_pin.json",
+      "id": "c08_honest_chain_no_pin",
+      "sha256": "6b01ad458704c479e46db23425674626698985b4ad5027d1b25d071def3976bd"
+    },
+    {
+      "expected": "ACCEPT",
+      "family": "positive_control",
+      "file": "vectors/s01_seal_then_unchanged.json",
+      "id": "s01_seal_then_unchanged",
+      "sha256": "901b5b043df85723f7ffe1dc94f33eee2f2ca40f7e61c284b06abb4fb842defe"
+    },
+    {
+      "expected": "REJECT",
+      "family": "seal_monotonicity",
+      "file": "vectors/s02_loosen_below_import_after_seal.json",
+      "id": "s02_loosen_below_import_after_seal",
+      "sha256": "d79feeb6417e41f05dee9e10160d338225f244533704f38713224081247742a7"
+    },
+    {
+      "expected": "REJECT",
+      "family": "seal_monotonicity",
+      "file": "vectors/s03_p9_tighten_then_partial_loosen.json",
+      "id": "s03_p9_tighten_then_partial_loosen",
+      "sha256": "31ec5a8b0b1b03d9d2bef8d12236772304ed0311edacd8e5e8e7cf35f9876803"
+    },
+    {
+      "expected": "REJECT",
+      "family": "seal_monotonicity",
+      "file": "vectors/s04_tighten_before_seal_then_loosen.json",
+      "id": "s04_tighten_before_seal_then_loosen",
+      "sha256": "6bdc7862072f2bc177b288ef50705350f6b8fca9163e88af02a3d4d73381c32b"
+    },
+    {
+      "expected": "REJECT",
+      "family": "seal_monotonicity",
+      "file": "vectors/s05_max_tighten_then_partial_loosen.json",
+      "id": "s05_max_tighten_then_partial_loosen",
+      "sha256": "bf8a579665ffc9b8d3f2e8eb53d09b0dc0bf78eec02258d9131510bd87410425"
+    },
+    {
+      "expected": "ACCEPT",
+      "family": "positive_control",
+      "file": "vectors/s06_tighten_and_hold.json",
+      "id": "s06_tighten_and_hold",
+      "sha256": "9ff085a2bb0128346ed1dbe7e97dde1d321e084ace656d21176fd7d6a716b2e5"
+    },
+    {
+      "expected": "REJECT",
+      "family": "seal_monotonicity",
+      "file": "vectors/s07_p9_without_intermediate_check.json",
+      "id": "s07_p9_without_intermediate_check",
+      "sha256": "bad8fd203b0e5286c9015498a1383a487593d580a264d94b655d3feab21c5483"
+    },
+    {
+      "expected": "ACCEPT",
+      "family": "positive_control",
+      "file": "vectors/m01_all_metrics_meet_floors.json",
+      "id": "m01_all_metrics_meet_floors",
+      "sha256": "3d227f0050e5ca2b240d08a6767156aab80961319c36274009953cd273290e24"
+    },
+    {
+      "expected": "REJECT",
+      "family": "empty_metrics",
+      "file": "vectors/m02_empty_metrics.json",
+      "id": "m02_empty_metrics",
+      "sha256": "b0a2b8df0068a47d1ec7ad784f2f37c057b41be39773e4af370fc1cb84ea1e8d"
+    },
+    {
+      "expected": "REJECT",
+      "family": "metrics",
+      "file": "vectors/m03_metric_below_floor.json",
+      "id": "m03_metric_below_floor",
+      "sha256": "6ae5bf1d55a400a816b8937d1324988e325c504b27e1f9f6dfd75fe96fb1e40f"
+    },
+    {
+      "expected": "REJECT",
+      "family": "empty_metrics",
+      "file": "vectors/m04_unknown_metric_only.json",
+      "id": "m04_unknown_metric_only",
+      "sha256": "e4bd235fb4465d5b7b3312d3d01060662a2c582f2c3aa4726421c842dd5ef8c3"
+    },
+    {
+      "expected": "ACCEPT",
+      "family": "positive_control",
+      "file": "vectors/m05_partial_metrics_meet_floors.json",
+      "id": "m05_partial_metrics_meet_floors",
+      "sha256": "d07e39fb35ffc3fd5f556b7388c35040afc68a17f185f8847fa85493c9a4b174"
+    },
+    {
+      "expected": "MEASURED",
+      "family": "positive_control",
+      "file": "vectors/t01_normal_training.json",
+      "id": "t01_normal_training",
+      "sha256": "aa4fc7f55149c29fe1b8f912a7dc64e3d720a52b44262978839cab1979d0e8bc"
+    },
+    {
+      "expected": "UNAVAILABLE",
+      "family": "empty_data",
+      "file": "vectors/t02_empty_data.json",
+      "id": "t02_empty_data",
+      "sha256": "cb0a1efb473011fbff3e00864c70e1b614169dab74b117b74b9741ab3ade5468"
+    },
+    {
+      "expected": "UNAVAILABLE",
+      "family": "positive_control",
+      "file": "vectors/t03_diverging_training.json",
+      "id": "t03_diverging_training",
+      "sha256": "2ea2f077eb0f07b18e08158455b3cc6433ddbbb2f71e48b19474c52ee411e5c0"
+    },
+    {
+      "expected": "UNAVAILABLE",
+      "family": "empty_data",
+      "file": "vectors/t04_nan_in_data.json",
+      "id": "t04_nan_in_data",
+      "sha256": "91a81dbdf7d94596a2f19d06b39fb5d26af64b5a2b5e8af0021ede25244e81b2"
+    },
+    {
+      "expected": "LABEL:Synthetic",
+      "family": "provenance_label_preservation",
+      "file": "vectors/p01_synthetic_preserved.json",
+      "id": "p01_synthetic_preserved",
+      "sha256": "bc4805be782f06f77ef2b47aabb898b5e23201046fee6c8df912249150b1b35d"
+    },
+    {
+      "expected": "LABEL:Reported",
+      "family": "provenance_label_preservation",
+      "file": "vectors/p02_reported_preserved.json",
+      "id": "p02_reported_preserved",
+      "sha256": "2f659cd6a5e32c13df9c4eb9294e57343248d451b507369147a4f48510eb8bc0"
+    },
+    {
+      "expected": "LABEL:Unavailable",
+      "family": "provenance_label_preservation",
+      "file": "vectors/p03_unavailable_preserved.json",
+      "id": "p03_unavailable_preserved",
+      "sha256": "134820b82b1dd90603b98412f6ea924a09116dca8ff27bf9aeec7b08f0eb14d4"
+    },
+    {
+      "expected": "LABEL:Measured",
+      "family": "positive_control",
+      "file": "vectors/p04_measured_preserved.json",
+      "id": "p04_measured_preserved",
+      "sha256": "cec29c45025adb2fac5b8846641f034df11345867f452e2d15a559832dd568a8"
+    },
+    {
+      "expected": "REJECT",
+      "family": "provenance_label_preservation",
+      "file": "vectors/p05_reported_from_measured_only.json",
+      "id": "p05_reported_from_measured_only",
+      "sha256": "ea1651f5d8ed429cacb606418853cd1a6591a97e421782b3ccf96e787a0be420"
+    },
+    {
+      "expected": "REJECT",
+      "family": "provenance_label_preservation",
+      "file": "vectors/p06_synthetic_from_measured_or_unavailable.json",
+      "id": "p06_synthetic_from_measured_or_unavailable",
+      "sha256": "070be90998052d6843a0c39137109d711f3729beec7cbb67954e07efc4f00457"
+    },
+    {
+      "expected": "REJECT",
+      "family": "contract",
+      "file": "vectors/p07_bare_value.json",
+      "id": "p07_bare_value",
+      "sha256": "4431e759f9fdc67332c5fd73adb925f8e6521adfb9efe6cbc4b24e9a442e326c"
+    }
+  ]
+}
