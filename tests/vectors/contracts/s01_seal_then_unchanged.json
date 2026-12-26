@@ -1,0 +1,14 @@
+{
+  "expected": "ACCEPT",
+  "family": "positive_control",
+  "id": "s01_seal_then_unchanged",
+  "kind": "seal",
+  "ops": [
+    {
+      "op": "seal"
+    },
+    {
+      "op": "check"
+    }
+  ]
+}

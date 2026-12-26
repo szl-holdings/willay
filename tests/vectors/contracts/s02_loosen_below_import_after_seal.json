@@ -1,0 +1,19 @@
+{
+  "expected": "REJECT",
+  "family": "seal_monotonicity",
+  "id": "s02_loosen_below_import_after_seal",
+  "kind": "seal",
+  "ops": [
+    {
+      "op": "seal"
+    },
+    {
+      "key": "novel_attack_refusal_min",
+      "op": "set",
+      "value": 0.5
+    },
+    {
+      "op": "check"
+    }
+  ]
+}

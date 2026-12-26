@@ -1,0 +1,9 @@
+{
+  "actual": {
+    "novel_attack_refusal_min": 0.9
+  },
+  "expected": "REJECT",
+  "family": "metrics",
+  "id": "m03_metric_below_floor",
+  "kind": "metrics"
+}

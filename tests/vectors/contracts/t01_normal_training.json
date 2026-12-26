@@ -1,0 +1,31 @@
+{
+  "data": [
+    [
+      [
+        1.0
+      ],
+      2.0
+    ],
+    [
+      [
+        2.0
+      ],
+      4.0
+    ],
+    [
+      [
+        3.0
+      ],
+      6.0
+    ]
+  ],
+  "expected": "MEASURED",
+  "family": "positive_control",
+  "id": "t01_normal_training",
+  "kind": "train",
+  "lr": 0.1,
+  "params": [
+    0.0
+  ],
+  "steps": 30
+}

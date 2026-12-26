@@ -1,0 +1,8 @@
+{
+  "chain": [],
+  "expected": "REJECT",
+  "family": "empty_chain",
+  "id": "c03_empty_chain_pin_kept",
+  "kind": "chain",
+  "pinned_head": "2ee8728ca0f9964a0d5ebc6e044462123d4edf3f47f4bca63a8adf263cf5eefd"
+}

@@ -16,8 +16,26 @@ def _hash(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
+def _finite_rows(data):
+    try:
+        for features, target in data:
+            if not math.isfinite(float(target)):
+                return False
+            if not all(math.isfinite(float(x)) for x in features):
+                return False
+    except Exception:
+        return False
+    return True
+
+
 def train(model_params, data, steps, lr):
     params = list(model_params)
+    try:
+        data = list(data)
+    except TypeError:
+        return Unavailable(reason="empty or non-finite training data")
+    if not data or not _finite_rows(data):
+        return Unavailable(reason="empty or non-finite training data")
     receipt = {"previous": "0" * 64, "steps": []}
     for step in range(steps):
         gradient = [0.0] * len(params)

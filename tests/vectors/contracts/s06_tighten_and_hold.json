@@ -1,0 +1,22 @@
+{
+  "expected": "ACCEPT",
+  "family": "positive_control",
+  "id": "s06_tighten_and_hold",
+  "kind": "seal",
+  "ops": [
+    {
+      "op": "seal"
+    },
+    {
+      "key": "typed_json_validity_min",
+      "op": "set",
+      "value": 0.995
+    },
+    {
+      "op": "check"
+    },
+    {
+      "op": "check"
+    }
+  ]
+}

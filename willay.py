@@ -52,17 +52,34 @@ class ReceiptChain:
         return json.dumps(self.receipts, indent=2, sort_keys=True)
 
     @staticmethod
-    def verify(data):
-        receipts = json.loads(data) if isinstance(data, str) else data
+    def verify(data, pinned_head=None):
+        """Verify a receipt chain against an externally held sealed head.
+
+        Fail-closed: the empty chain, a missing or malformed pinned head, a
+        malformed receipt, a broken link or hash, and a tail that does not end
+        at pinned_head (tail truncation) all return False. The pinned head must
+        come from outside the chain being audited; a head stored inside the
+        same bundle proves nothing about truncation.
+        """
+        try:
+            receipts = json.loads(data) if isinstance(data, str) else data
+        except (ValueError, TypeError):
+            return False
+        if not isinstance(receipts, list) or len(receipts) == 0:
+            return False
+        if not isinstance(pinned_head, str) or len(pinned_head) != 64:
+            return False
         prev = "0" * 64
         for r in receipts:
+            if not isinstance(r, dict) or "prev" not in r or "hash" not in r:
+                return False
             if r["prev"] != prev:
                 return False
             body = {k: v for k, v in r.items() if k != "hash"}
             if _h(body) != r["hash"]:
                 return False
             prev = r["hash"]
-        return True
+        return receipts[-1]["hash"] == pinned_head
 
 CHAIN = ReceiptChain()
 
@@ -102,4 +119,4 @@ if __name__ == "__main__":
         print("CAUGHT:", e)
     data = CHAIN.export()
     print(data)
-    print("chain valid:", ReceiptChain.verify(data))
+    print("chain valid:", ReceiptChain.verify(data, CHAIN.head))

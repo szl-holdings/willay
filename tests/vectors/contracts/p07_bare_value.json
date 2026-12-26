@@ -1,0 +1,8 @@
+{
+  "call": "h",
+  "expected": "REJECT",
+  "family": "contract",
+  "id": "p07_bare_value",
+  "kind": "provenance",
+  "source": "fn h() -> Measured:\n    return 5\n"
+}

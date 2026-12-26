@@ -1,0 +1,42 @@
+{
+  "chain": [
+    {
+      "function": "read_sensor",
+      "hash": "743878be036c9f4941ef97e7cfa8673376dab450c0af85c8fab5dbd31e1589f2",
+      "input_hashes": {
+        "sensor_id": "e4973d8f15475ab9be4cd6b122a940299335dd27de97038665f1cfa176dc2e88"
+      },
+      "outcome_hash": "1d66bfc893949cafa75b5b0faa3431c448273fe6bd1f6a950c8b759754dfbff8",
+      "outcome_type": "Measured",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "utc": "2026-12-26T00:00:00Z"
+    },
+    {
+      "function": "read_sensor",
+      "hash": "c290f1f17fe294331e9c4141c6f6b17b3b85811a2d24817dded43c90cb1e1fa5",
+      "input_hashes": {
+        "sensor_id": "590797fb2b2397e2955fa86c42b8ca2214fcd82b4fbd856eeb6ee5dd2faa6c1b"
+      },
+      "outcome_hash": "43ca85ae27afaec4643393d64b9a1ba0cc8fd23c8bcab7d8e77de646d76badb5",
+      "outcome_type": "Measured",
+      "prev": "743878be036c9f4941ef97e7cfa8673376dab450c0af85c8fab5dbd31e1589f2",
+      "utc": "2026-12-26T00:00:00Z"
+    },
+    {
+      "function": "estimate",
+      "hash": "2ee8728ca0f9964a0d5ebc6e044462123d4edf3f47f4bca63a8adf263cf5eefd",
+      "input_hashes": {
+        "sensor_id": "e4973d8f15475ab9be4cd6b122a940299335dd27de97038665f1cfa176dc2e88"
+      },
+      "outcome_hash": "a69827cd367d2b4048b653189c61976119f6a0289a82ccb3138382477712d01f",
+      "outcome_type": "Synthetic",
+      "prev": "c290f1f17fe294331e9c4141c6f6b17b3b85811a2d24817dded43c90cb1e1fa5",
+      "utc": "2026-12-26T00:00:00Z"
+    }
+  ],
+  "expected": "REJECT",
+  "family": "tamper",
+  "id": "c05_middle_outcome_tampered",
+  "kind": "chain",
+  "pinned_head": "2ee8728ca0f9964a0d5ebc6e044462123d4edf3f47f4bca63a8adf263cf5eefd"
+}

@@ -1,0 +1,8 @@
+{
+  "call": "sim",
+  "expected": "LABEL:Synthetic",
+  "family": "provenance_label_preservation",
+  "id": "p01_synthetic_preserved",
+  "kind": "provenance",
+  "source": "fn sim() -> Synthetic:\n    return Synthetic(1.0)\n"
+}
