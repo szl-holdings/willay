@@ -1,0 +1,12 @@
+{
+  "id": "willay-source-sbom-20261225T232551Z",
+  "when_utc": "2026-12-25T23:25:51.695631+00:00",
+  "who": "OpenAI Codex for SZL Holdings",
+  "target": "szl-holdings/willay",
+  "base": "1dea9c1ede1a73d666c9b22674bde4d8bb215699",
+  "what": "Propose the locally tested CycloneDX source inventory on PR 4 and verify the hosted artifact.",
+  "why": "The prior package inventory reported zero components. Include revision and committed Python file hashes alongside scanner dependencies.",
+  "scope": "Review branch only. Preserve owner approval, no release or signing changes.",
+  "prior_local_proposal": "willay-sbom-20261225T232134Z",
+  "class": "ATTEMPT"
+}
