@@ -1,0 +1,25 @@
+{
+  "schema": "szl.test_receipt/v1",
+  "status": "MEASURED",
+  "seat_utc": "2026-12-19T03:01:46.657Z",
+  "scope": "WILLAY ML edge-case regression expansion",
+  "repository": "szl-holdings/willay",
+  "branch": "fix/willay-ml-edge-cases",
+  "pr": "https://github.com/szl-holdings/willay/pull/1",
+  "base_commit": "732577254590e9d16dc4392140fa98ac98af24aa",
+  "added_cases": [
+    "generator input matches list input",
+    "zero steps returns params unchanged",
+    "zero learning rate is a no-op"
+  ],
+  "verification": {
+    "command": "python -B -m unittest discover -s tests -v",
+    "tests": "12/12 passed on betterwithage",
+    "raw_log": "receipts/2026-12-19-test-output-12.txt"
+  },
+  "limits": [
+    "Draft PR only; no merge",
+    "No training launch, deployment, or paid spend"
+  ],
+  "contains_secrets": false
+}

@@ -2,14 +2,21 @@
 import hashlib
 import json
 import math
+from dataclasses import dataclass
 
 # Outcome classes are provided by milestones 1-3; standalone fallbacks keep this
 # module runnable without the rest of the runtime.
 try:
     from willay import Measured, Unavailable
 except ImportError:
-    Measured = lambda value, evidence: ("Measured", value, evidence)
-    Unavailable = lambda reason: ("Unavailable", reason)
+    @dataclass(frozen=True)
+    class Measured:
+        value: object
+        evidence: object
+
+    @dataclass(frozen=True)
+    class Unavailable:
+        reason: str
 
 
 def _hash(value):
@@ -18,6 +25,13 @@ def _hash(value):
 
 def train(model_params, data, steps, lr):
     params = list(model_params)
+    data = list(data)
+    if not data:
+        return Unavailable(reason="empty training data")
+    if not isinstance(steps, int) or isinstance(steps, bool) or steps < 0:
+        raise ValueError("steps must be a non-negative integer")
+    if not math.isfinite(lr) or lr < 0:
+        raise ValueError("lr must be finite and non-negative")
     receipt = {"previous": "0" * 64, "steps": []}
     for step in range(steps):
         gradient = [0.0] * len(params)

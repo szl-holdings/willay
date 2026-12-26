@@ -1,0 +1,14 @@
+test_converges_with_receipted_steps (test_ml.MlTests.test_converges_with_receipted_steps) ... ok
+test_divergence_is_unavailable (test_ml.MlTests.test_divergence_is_unavailable) ... ok
+test_empty_data_is_unavailable (test_ml.MlTests.test_empty_data_is_unavailable) ... ok
+test_invalid_controls_raise_value_error (test_ml.MlTests.test_invalid_controls_raise_value_error) ... ok
+test_standalone_fallback_returns_outcome_object (test_ml.MlTests.test_standalone_fallback_returns_outcome_object) ... ok
+test_outcomes_and_fabrication_catch (test_willay.WillayRuntimeTests.test_outcomes_and_fabrication_catch) ... ok
+test_proof_seal (test_willay.WillayRuntimeTests.test_proof_seal) ... ok
+test_receipt_chain_verifies_and_detects_tamper (test_willay.WillayRuntimeTests.test_receipt_chain_verifies_and_detects_tamper) ... ok
+test_transpile_contract (test_willay.WillayRuntimeTests.test_transpile_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.020s
+
+OK

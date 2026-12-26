@@ -11,7 +11,10 @@ The honest types + the receipt runtime as a compact Python core:
 ## The honest claim (narrowed per the LAP221 B ruling)
 WILLAY enforces **abstention and provenance** - a function that cannot produce a value must return `Unavailable`, and every value carries its receipt. It does NOT establish real-world truth: types, signatures, and hashes cannot. The claim is the testable one: **cannot fabricate**, not cannot lie.
 
-## The roadmap
-Milestone 2: the Python-transpile subset (WILLAY source -> Python). Milestone 3: the proof layer (the sealed thresholds as compile-time assertions). Milestone 4: the ML semantics (tensors, gradients, training loops as receipted primitives).
+## Current state
+Milestones 1-4 are included: honest types and receipts, the transpile subset, sealed proof thresholds, and receipted ML training. The standalone `ml.py` fallback returns the same outcome shape, and empty training data returns `Unavailable`.
+
+## Regression tests
+Run `python -m unittest discover -s tests -v`.
 
 Apache-2.0. Doctrine v11. Receipts before claims. See the estate ledger (wave-logs lap221-222) for the charter and the ruling.

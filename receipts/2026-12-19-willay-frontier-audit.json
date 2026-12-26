@@ -1,0 +1,44 @@
+{
+  "schema": "szl.audit_receipt/v1",
+  "status": "MEASURED",
+  "seat_utc": "2026-12-19T02:56:21.574Z",
+  "scope": "WILLAY frontier audit and propose-only fix",
+  "live_census": {
+    "github_org": "szl-holdings",
+    "repos": 278,
+    "open_prs": 76
+  },
+  "device": {
+    "name": "betterwithage",
+    "ollama_models": 32,
+    "resident_models": 0
+  },
+  "willay": {
+    "base_commit": "f50349fddd861a2611f69f1d45c4a65fb22f65e0",
+    "fix_commit": "0756b1bc9b3128e3a14c13f5d44daef497ed754f",
+    "pr": "https://github.com/szl-holdings/willay/pull/1",
+    "draft": true,
+    "merged": false
+  },
+  "findings": [
+    "Standalone ml.py fallback returned a tuple instead of an outcome object",
+    "Empty training data raised ZeroDivisionError",
+    "README roadmap was stale and transpile docstring contained mojibake"
+  ],
+  "verification": {
+    "tests": "9/9 passed on betterwithage",
+    "command": "python -B -m unittest discover -s tests -v",
+    "diff_check": "no errors; line-ending warnings only",
+    "demo": "converged loss 18.67 to 0.0 with params [2.0]; diverging run returned Unavailable"
+  },
+  "blockers": [
+    "szl-forge#905 required visibility check is failing",
+    "Estate-wide file-by-file audit and training integration are not complete"
+  ],
+  "limits": [
+    "No merge, deploy, training launch, or paid spend",
+    "Kimi Pro CLI review returned no output; seat verified the patch directly",
+    "Hugging Face wave-logs write and create-pr were both authorization-blocked; no HF change was made"
+  ],
+  "contains_secrets": false
+}
