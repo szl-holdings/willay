@@ -1,0 +1,61 @@
+name: evidence-flow
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python-rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Bounded Python IR tests
+        run: |
+          python -B -m unittest discover -s tests -p test_evidence_flow.py
+          python -O -B -m unittest discover -s tests -p test_evidence_flow.py
+      - name: Independent Rust label algebra and cross-language parity
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          rustc --version
+          rustc --edition 2021 --test rust/evidence_flow.rs -o "$RUNNER_TEMP/flow-tests"
+          "$RUNNER_TEMP/flow-tests"
+          rustc --edition 2021 rust/evidence_flow.rs -o "$RUNNER_TEMP/flow-fixture"
+          python -B tests/check_rust_flow_parity.py "$RUNNER_TEMP/flow-fixture"
+          python -O -B tests/check_rust_flow_parity.py "$RUNNER_TEMP/flow-fixture"
+
+  lean-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean toolchain (same pin as SZL Quartet)
+        run: |
+          cd "$RUNNER_TEMP"
+          archive=elan-x86_64-unknown-linux-gnu.tar.gz
+          curl --fail --silent --show-error --location --retry 3 --output "$archive" "https://github.com/leanprover/elan/releases/download/v4.4.0/$archive"
+          echo "0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2  $archive" | sha256sum --check
+          tar -xzf "$archive" elan-init
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" default leanprover/lean4:v4.35.0
+      - name: Check abstract tree lemmas and report axioms
+        run: |
+          set -euo pipefail
+          lean --version
+          lean lean/EvidenceFlow.lean | tee "$RUNNER_TEMP/flow-lean.txt"
+          test "$(grep -c 'depends on axioms: \[propext\]' "$RUNNER_TEMP/flow-lean.txt")" -eq 3
+          if grep -q 'sorryAx' "$RUNNER_TEMP/flow-lean.txt"; then exit 1; fi
