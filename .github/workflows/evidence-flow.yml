@@ -33,6 +33,8 @@ jobs:
           python -O -B -m unittest discover -s tests -p test_readable_flow.py
           python -B -m unittest discover -s tests -p test_citation_composition.py
           python -O -B -m unittest discover -s tests -p test_citation_composition.py
+          python -B -m unittest discover -s tests -p test_readable_page.py
+          python -O -B -m unittest discover -s tests -p test_readable_page.py
       - name: Independent Rust label algebra and cross-language parity
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
