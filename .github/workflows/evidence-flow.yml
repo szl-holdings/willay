@@ -27,6 +27,8 @@ jobs:
           python -O -B -m unittest discover -s tests -p test_evidence_flow.py
           python -B -m unittest discover -s tests -p test_hatun_flow_readback.py
           python -O -B -m unittest discover -s tests -p test_hatun_flow_readback.py
+          python -B -m unittest discover -s tests -p test_citation_flow.py
+          python -O -B -m unittest discover -s tests -p test_citation_flow.py
       - name: Independent Rust label algebra and cross-language parity
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
