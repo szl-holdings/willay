@@ -5,8 +5,11 @@ Source-only module initially tested against Willay main
 a64b93fadbe55bb8d2e9320b5c669d44940de0f0 (#11). Both checker blobs unchanged.
 Calls existing lower_citations on caller declarations; accepts no arbitrary JSON
 readback or metrics supplied by callers. Each output counts distinct selected
-source IDs, not paths. Four nonnegative integer bins (Measured, Reported,
-Synthetic, Unavailable) sum to the explicit unique-source denominator.
+citation identities, not paths or independent origins. The legacy field
+unique_source_count is the selected citation identity count (document ID,
+revision, byte interval and span digest), not an independently attributable
+source count. Four nonnegative integer bins (Measured, Reported, Synthetic,
+Unavailable) sum to that denominator.
 Shannon H = -sum(p log2 p) bits with p=count/denominator and zero bins omitted.
 See Claude E. Shannon, A Mathematical Theory of Communication (1948),
 https://doi.org/10.1002/j.1538-7305.1948.tb01338.x.
@@ -34,7 +37,28 @@ changing citation graph/order may change binding even if histogram is equal.
 Content-derived digests do not provide privacy protection. No data is read
 except caller-supplied synthetic/document bytes.
 
-Khipu integration: future read-only display should present exact counts,
+A shared DAG path does not add citation identities. However, a byte-identical
+mirror under another caller-declared document ID contributes a distinct
+citation identity. In the synthetic regression, one Reported and one
+Unavailable yield H=1 bit and HOLD; shared paths leave this unchanged.
+Adding a mirrored Reported span gives two Reported and one Unavailable,
+H=0.918295834054 bits and HOLD. The number has no origin-independence meaning.
+Do not infer independent origins from identifiers, identical or distinct bytes,
+or labels. Origin independence is UNKNOWN absent an explicitly reviewed
+relation; this module does not implement such relations. No schema or metric
+semantics change in this regression (basis da71f1d2c0e0f6692441c125707fdcce10da9de4).
+
+Research leads, separate from implemented composition:
+- W3C PROV-O qualified relations, https://www.w3.org/TR/prov-o/#description-qualified-terms,
+  offer a vocabulary for provenance context; declarations need separate review.
+- Green, Karvounarakis and Tannen, Provenance Semirings (PODS 2007),
+  https://www.cs.ucdavis.edu/~green/papers/pods07.pdf, models how annotated
+  relational derivations compose. This is a different research direction from
+  origin-identity relations; this module implements neither formalism.
+
+Khipu integration: future read-only display should label the denominator
+'cited spans', not independent sources, and origin independence UNKNOWN.
+Present exact counts,
 denominator, declared labels, status and the descriptive bits as separate fields.
 Do not replace Khipu statistics or retrieval metrics, add entropy to ranking,
 gate production by entropy, or use this as an accuracy/confabulation score.
