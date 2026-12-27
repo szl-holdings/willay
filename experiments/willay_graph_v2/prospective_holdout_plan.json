@@ -1,0 +1,69 @@
+{
+  "schema": "willay.graph-prospective-holdout-plan/v1",
+  "status": "PROPOSED_LOCK_NOT_GENERATED_NOT_SCORED",
+  "seed": 36720517,
+  "factors": {
+    "declared_source_count": [
+      4,
+      5,
+      6
+    ],
+    "output_ancestor_depth_edges": [
+      3,
+      4,
+      5
+    ],
+    "reachable_topology": [
+      "serial_chain",
+      "independent_fan_in",
+      "shared_diamond"
+    ],
+    "dead_branch": [
+      false,
+      true
+    ]
+  },
+  "cells": 54,
+  "rows_per_cell": 20,
+  "total_rows": 1080,
+  "frozen_reference_corpus_sha256": "8dde660e8e26600467ad25d54251358639b723f02f4189d02cc3035b00fdfd64",
+  "generation": {
+    "cell_order": "lexicographic tuple (count, depth, topology name, dead false before true)",
+    "rng": "Python random.Random; independent per-cell structural and label streams derived from SHA256(domain NUL seed NUL canonical cell NUL stream)",
+    "structure_stream": "draw valid topological graphs in deterministic order, no oracle score used in acceptance",
+    "label_stream": "independent uniform 4-class declarations, no topology-dependent label assignment; uniqueness filtering conditions final sample, so do not claim IID observations",
+    "identifier_stream": "independently shuffle source declarations, independent topological nodes and names; no serial-modulo selection",
+    "shape": "one shown output, at most 16 vertices, exact declared source count and reachable depth; all declared sources reachable when dead=false; exactly one unreachable source and at least one unreachable alias/join when dead=true",
+    "topology_rules": {
+      "serial_chain": "each reachable internal node has at most one internal dependency; additional source joins or aliases allowed",
+      "independent_fan_in": "two disjoint nontrivial internal ancestor paths meet, with no shared internal ancestor before the meeting; exclude any shared-diamond pattern",
+      "shared_diamond": "two distinct internal paths share an earlier internal ancestor and reconverge downstream; classify shared before fan-in so topology cells are disjoint"
+    },
+    "maximum_attempts_per_cell": 4096,
+    "minimum_unlabeled_structures_per_cell": 4,
+    "no_labeled_fingerprint_duplicate_within_holdout": true,
+    "exclude_unlabeled_fingerprints_of_frozen_train_and_old_test": true,
+    "exclude_unlabeled_fingerprints_of_all_future_training_and_development": true,
+    "if_infeasible": "HOLD entire prospective plan; do not relax, resample after outcome, substitute a cell or reuse heldout"
+  },
+  "paired_control_plan": {
+    "rename_and_reorder": "for each heldout graph one independently seeded equivalent declaration order/name transform; compare predicted labels and both exact fingerprints",
+    "unavailable_connection": "separate preregistered diagnostic cohort, one unreachable Unavailable source branch and matched graph with that exact branch connected; report pair-wise retention, no combination with primary denominator; exactly 20 pairs generated using independent stream from seed domain 'paired-unavailable', no learned-result selection"
+  },
+  "score": {
+    "primary": "full label-set exact count and denominator overall and each factorial cell",
+    "secondary": [
+      "unavailable_positive",
+      "unavailable_misses",
+      "unavailable_false_positive",
+      "model_paired_invariance",
+      "paired_unavailable_retention",
+      "structural_fingerprint_counts"
+    ],
+    "reference": "independent deterministic output-ancestor union on validated features (not learned); must match Willay oracle on all admitted rows or HOLD corpus",
+    "baseline": "global all-declared-source union reported as topology-blind control",
+    "learned_candidate_gate": "prior independent freeze of model and hyperparameters; report all failures, no learned model may replace the exact checker, no production authority",
+    "no_retune": true
+  },
+  "review_required": "Freeze executable generator, exact fingerprint implementation, source revision, model and this plan with independent review before any generation or scoring; prospective cohort is not generated or evaluated by this patch."
+}
