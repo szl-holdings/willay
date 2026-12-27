@@ -35,6 +35,8 @@ jobs:
           python -O -B -m unittest discover -s tests -p test_citation_composition.py
           python -B -m unittest discover -s tests -p test_readable_page.py
           python -O -B -m unittest discover -s tests -p test_readable_page.py
+          python -I -B tests/test_labelset_experiment.py
+          python -I -O -B tests/test_labelset_experiment.py
       - name: Independent Rust label algebra and cross-language parity
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
