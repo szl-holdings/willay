@@ -61,3 +61,14 @@ jobs:
           lean lean/EvidenceFlow.lean | tee "$RUNNER_TEMP/flow-lean.txt"
           test "$(grep -c 'depends on axioms: \[propext\]' "$RUNNER_TEMP/flow-lean.txt")" -eq 3
           if grep -q 'sorryAx' "$RUNNER_TEMP/flow-lean.txt"; then exit 1; fi
+      - name: Check indexed DAG semantic lemmas and report axioms
+        run: |
+          set -euo pipefail
+          cd lean
+          lean -o EvidenceFlow.olean EvidenceFlow.lean
+          LEAN_PATH="$PWD" lean EvidenceDAG.lean | tee "$RUNNER_TEMP/dag-lean.txt"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/dag-lean.txt")" -eq 3
+          for theorem in compute_iff_reachable no_new_measured_dag unavailable_retained_dag; do
+            test "$(grep -Fxc "'Willay.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/dag-lean.txt")" -eq 1
+          done
+          if grep -q 'sorryAx' "$RUNNER_TEMP/dag-lean.txt"; then exit 1; fi
