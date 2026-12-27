@@ -41,6 +41,8 @@ jobs:
           python -I -O -B -m unittest discover -s tests -p test_nawpaq_simi_taripiy.py
           python -I -B -m unittest discover -s experiments/willay_graph_v2 -p test_graph.py
           python -I -O -B -m unittest discover -s experiments/willay_graph_v2 -p test_graph.py
+          python -I -B -m unittest discover -s experiments/willay_graph_v2 -p test_ancestor_union.py
+          python -I -O -B -m unittest discover -s experiments/willay_graph_v2 -p test_ancestor_union.py
       - name: Independent Rust label algebra and cross-language parity
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
