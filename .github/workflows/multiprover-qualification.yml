@@ -1,0 +1,62 @@
+name: multiprover-qualification
+
+on:
+  pull_request:
+    paths:
+      - "proofs/**"
+      - "evidence_flow.py"
+      - "docs/MULTIPROVER_EVIDENCE_CONTRACT.md"
+      - ".github/workflows/multiprover-qualification.yml"
+  push:
+    branches: [main]
+    paths:
+      - "proofs/**"
+      - "evidence_flow.py"
+      - "docs/MULTIPROVER_EVIDENCE_CONTRACT.md"
+      - ".github/workflows/multiprover-qualification.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  reference-vectors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test finite reference comparisons and audit-log parser
+        run: |
+          set -euo pipefail
+          python3 -B proofs/reference_vectors.py
+          python3 -O -B proofs/reference_vectors.py
+          python3 -B proofs/mathlib/verify_pins.py lock
+          python3 -B proofs/mathlib/verify_pins.py self-test
+  rocq-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compile and independently check Rocq proof and assumptions
+        run: bash proofs/qualify.sh rocq
+  isabelle-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build Isabelle HOL session and inspect oracle dependencies
+        run: bash proofs/qualify.sh isabelle
+  mathlib-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compile finite-set mathlib proof on exact pinned Quartet dependencies
+        run: bash proofs/qualify.sh mathlib
