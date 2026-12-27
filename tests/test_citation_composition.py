@@ -72,6 +72,38 @@ class CompositionTests(unittest.TestCase):
         self.assertNotEqual(flat["citation_binding_sha256"], shared["citation_binding_sha256"])
         self.assertNotEqual(flat["report_sha256"], shared["report_sha256"])
 
+    def test_citation_identity_count_not_independent_origins(self):
+        labels=("Reported","Unavailable")
+        flat=self.comp(labels,(Group("g",("s0","s1")),),("g",))
+        shared=self.comp(labels,
+            (Group("p",("s0","s1")),Group("q",("p","s0")),Group("g",("p","q"))),("g",))
+        self.assertEqual(flat["outputs"],shared["outputs"])
+        row=flat["outputs"][0]
+        self.assertEqual(row["unique_source_count"],2)
+        self.assertEqual(row["shannon_bits"],1.0)
+        self.assertEqual(row["declared_label_counts"],
+            {"Measured":0,"Reported":1,"Synthetic":0,"Unavailable":1})
+
+        # Identical bytes and revision, distinct caller-declared document ID.
+        # These are distinct citation identities, not proof of distinct origins.
+        mirror=dataclasses.replace(self.doc,id="mirror")
+        spans=self.spans(labels)
+        mirrored=dataclasses.replace(spans[0],id="s2",document="mirror")
+        v=describe_citations((self.doc,mirror),spans+(mirrored,),
+            (Group("g",("s0","s1","s2")),),("g",))
+        row=v["outputs"][0]
+        self.assertEqual(row["unique_source_count"],3)
+        self.assertEqual(row["declared_label_counts"],
+            {"Measured":0,"Reported":2,"Synthetic":0,"Unavailable":1})
+        self.assertAlmostEqual(row["shannon_bits"],0.918295834054,places=12)
+        self.assertNotEqual(v["citation_binding_sha256"],flat["citation_binding_sha256"])
+        for result in (flat,shared,v):
+            self.assertEqual(result["status"],"HOLD")
+            self.assertEqual(result["reason"],"UNAVAILABLE_SUPPORT")
+            self.assertEqual(result["outputs"][0]["status"],"HOLD")
+            self.assertTrue(result["outputs"][0]["contains_unavailable"])
+            self.check_flags(result)
+
     def test_missing_invalid_no_numeric(self):
         for v in (self.comp(("Reported",),outputs=("missing",)),
                   self.comp(("invalid",)),
