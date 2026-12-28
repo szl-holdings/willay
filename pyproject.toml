@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "szl-willay-evidence"
+version = "0.1.0+g560dc7538e4b"
+description = "Offline, declaration-only Willay evidence-flow checker; no measurement, proof or authority"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = []
+readme = "CHECKER_PACKAGE.md"
+
+[project.urls]
+Source = "https://github.com/szl-holdings/willay/tree/560dc7538e4b11e4f27b1ec071fb36db28cc6628"
+Readable = "https://github.com/szl-holdings/willay/blob/560dc7538e4b11e4f27b1ec071fb36db28cc6628/readable_flow.py"
+Evidence = "https://github.com/szl-holdings/willay/blob/560dc7538e4b11e4f27b1ec071fb36db28cc6628/evidence_flow.py"
+
+[tool.setuptools]
+py-modules = ["readable_flow", "evidence_flow"]
+include-package-data = false

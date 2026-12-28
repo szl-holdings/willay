@@ -1,0 +1,42 @@
+{
+  "schema": "szl.integration_receipt/v1",
+  "status": "MEASURED",
+  "seat_utc": "2026-12-28T00:33:14Z",
+  "actor": "Codex",
+  "proposal": "2026-12-28-checker-package-attempt.json",
+  "scope": "Offline checker packaging and CPU-only synthetic tests on Windows x86-64.",
+  "source": "560dc7538e4b11e4f27b1ec071fb36db28cc6628",
+  "inputs_sha256": {
+    "readable_flow.py": "6a3126af2fd8f59229a7a843ea4f96970002a21be40932bac0aab2eb5659f31f",
+    "evidence_flow.py": "e98c40729c575317cbd4a04c68e15bf6e7646d068bb5a042a4e8b3eef7cec16c",
+    "LICENSE": "d0c8031b35d5f1946f68d250f6084a8b1f3ecca253420f02495a0ca2e44b853b",
+    "NOTICE": "6a94ef5b18bea71f4908208571cf921418cde8ad16adacf55fe321872fbf4ac5",
+    "CHECKER_PACKAGE.md": "72cbeba5326bb0d867db9bee650de4ba7df863e20be65c5cc6cf6b88107c2ade",
+    "pyproject.toml": "a075dcf02406ca9385a056ea8ca91d1f366e1515ab45ccf24e9412b1f7470f69",
+    "build-toolchain.lock": "0a580887b170b4cbd2703583e392e6388cfa15b59f96498524df30333f48c9c8",
+    "tests/test_checker_distribution.py": "957140b50c635181bf32cf49dac421a0089060a7806dafdc6315d6a78f7512a1",
+    "tests/test_checker_toolchain_lock.py": "28d85a778e8e147d97d357d365fcd7c16f9def17ca5a2ec0e73c15787b44901c",
+    ".github/workflows/evidence-flow.yml": "9ee7fb45e6a20b7fe059bbb4b452a03d52b0295003e5c8bac5ce4deb23c49554"
+  },
+  "wheel": "szl_willay_evidence-0.1.0+g560dc7538e4b-py3-none-any.whl",
+  "archive_sha256_by_cpython": {
+    "3.10.22": "66e565454eba366bef0395a9f7d5ab81a35a545a5436bc56af4744d0e91bdb9c",
+    "3.11.18": "66e565454eba366bef0395a9f7d5ab81a35a545a5436bc56af4744d0e91bdb9c",
+    "3.12.16": "66e565454eba366bef0395a9f7d5ab81a35a545a5436bc56af4744d0e91bdb9c",
+    "3.12.10": "66e565454eba366bef0395a9f7d5ab81a35a545a5436bc56af4744d0e91bdb9c",
+    "3.13.18": "66e565454eba366bef0395a9f7d5ab81a35a545a5436bc56af4744d0e91bdb9c",
+    "3.14.7": "ef0909378009ed196c7fc92414e445bd63eb03bc932caf5207cdad7f154bacf3"
+  },
+  "verification": {
+    "packaging": "Six interpreters, three tests per interpreter in normal and optimized modes. All 36 passed. Each wheel test performed two clean builds, offline installation and isolated imports.",
+    "existing_tests": "On CPython 3.12.10 the existing evidence flow (12), readable flow (10) and Hatun readback (7) tests passed in normal and optimized modes.",
+    "toolchain": "Four exact pinned wheel hashes verified. Offline installs and pip check passed on each interpreter.",
+    "archive_comparison": "The CPython 3.12.10 and 3.14.7 archives have different compression sizes. All eight extracted members were byte-identical.",
+    "ci": "Existing jobs unchanged in parsed YAML. The two new shell blocks passed Bash syntax checks on Ubuntu."
+  },
+  "limits": [
+    "Hosted Linux workflow and application deployment require separate checks.",
+    "No model execution, publishing, signing or measurement of real-world declarations.",
+    "The source owner retains merge authority."
+  ]
+}
