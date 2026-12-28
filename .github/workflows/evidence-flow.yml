@@ -44,8 +44,27 @@ jobs:
           "$py" -I -m pip --isolated check
           "$py" -I -B tests/test_checker_toolchain_lock.py
           "$py" -I -O -B tests/test_checker_toolchain_lock.py
-          "$py" -I -B tests/test_checker_distribution.py
-          "$py" -I -O -B tests/test_checker_distribution.py
+          "$py" -I -B tests/test_checker_distribution.py | tee "$RUNNER_TEMP/checker-normal.log"
+          "$py" -I -O -B tests/test_checker_distribution.py | tee "$RUNNER_TEMP/checker-optimized.log"
+          "$py" -I -B tests/test_stage_checker_candidate.py
+          "$py" -I -O -B tests/test_stage_checker_candidate.py
+      - name: Stage tested wheel for review
+        if: matrix.python == '3.12.16'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          "$RUNNER_TEMP/checker-env/bin/python" -I -B tools/stage_checker_candidate.py \
+            --normal "$RUNNER_TEMP/checker-normal.log" \
+            --optimized "$RUNNER_TEMP/checker-optimized.log" \
+            --checkout "$GITHUB_SHA" --output "$RUNNER_TEMP/willay-checker-candidate"
+      - name: Retain protected-main candidate
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.python == '3.12.16'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: willay-checker-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/willay-checker-candidate/
+          if-no-files-found: error
+          retention-days: 14
 
   python-rust:
     runs-on: ubuntu-latest

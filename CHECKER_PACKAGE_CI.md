@@ -2,8 +2,9 @@
 
 The `checker-package` job in [evidence-flow.yml](.github/workflows/evidence-flow.yml)
 builds and tests a local wheel on five CPython versions. The existing Python,
-Rust and Lean jobs run unchanged. There is no upload, model call or training
-step in the checker job.
+Rust and Lean jobs run unchanged. There is no package-index publication, model call or training step.
+The protected-main 3.12.16 job retains a wheel and manifest as a review candidate.
+The PR job validates the same staging operation without uploading it.
 
 ## Build inputs
 
@@ -65,5 +66,10 @@ Compression and platform-specific metadata can change the archive digest.
 Pin one exact archive per consumer. If A11oy extracts the two source modules,
 also retain their hashes, the upstream revision, LICENSE and NOTICE.
 Review any change to these files or the tools and their hashes together.
+The candidate artifact is named for the exact packaging checkout SHA. Its
+manifest records the checker source SHA, wheel hash, toolchain lock and
+normal/optimized test-log digests. The retained wheel must match both tested
+archives. It expires after 14 days, so review and retain it before expiration.
+The artifact is not a package-index release or a publisher signature.
 Static checker qualification grants no permission to publish, sign, deploy
 or claim a measurement. See [the local test record](receipts/2026-12-28-checker-package-local.json).
