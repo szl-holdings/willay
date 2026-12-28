@@ -9,6 +9,44 @@ permissions:
   contents: read
 
 jobs:
+  checker-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        python: ["3.10.22", "3.11.18", "3.12.16", "3.13.18", "3.14.7"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Stage hash-pinned build wheels
+        run: |
+          set -euo pipefail
+          echo '0a580887b170b4cbd2703583e392e6388cfa15b59f96498524df30333f48c9c8  build-toolchain.lock' | sha256sum --check
+          mkdir "$RUNNER_TEMP/checker-wheels"
+          python -I -m pip --isolated download --disable-pip-version-check --no-cache-dir \
+            --index-url https://pypi.org/simple --require-hashes --only-binary=:all: \
+            --no-deps --dest "$RUNNER_TEMP/checker-wheels" -r build-toolchain.lock
+      - name: Install from the local wheelhouse and verify the isolated checker
+        run: |
+          set -euo pipefail
+          export PIP_CONFIG_FILE=/dev/null
+          python -I -m venv --without-pip "$RUNNER_TEMP/checker-env"
+          py="$RUNNER_TEMP/checker-env/bin/python"
+          python -I -m pip --isolated --python "$py" install --disable-pip-version-check \
+            --no-index --no-cache-dir --only-binary=:all: --require-hashes \
+            --find-links "$RUNNER_TEMP/checker-wheels" -r build-toolchain.lock
+          "$py" -I -m pip --isolated check
+          "$py" -I -B tests/test_checker_toolchain_lock.py
+          "$py" -I -O -B tests/test_checker_toolchain_lock.py
+          "$py" -I -B tests/test_checker_distribution.py
+          "$py" -I -O -B tests/test_checker_distribution.py
+
   python-rust:
     runs-on: ubuntu-latest
     timeout-minutes: 15

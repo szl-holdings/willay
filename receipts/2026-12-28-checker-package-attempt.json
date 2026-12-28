@@ -1,0 +1,13 @@
+{
+  "schema": "szl.integration_receipt/v1",
+  "status": "ATTEMPT",
+  "seat_utc": "2026-12-28T00:27:23.9027370Z",
+  "actor": "Codex, at the SZL owner’s request",
+  "scope": "Package the existing static evidence-flow checker and run a bounded CPU compatibility matrix.",
+  "reason": "Give A11oy a reproducible, offline source binding without copying the grammar or invoking a model.",
+  "source": "560dc7538e4b11e4f27b1ec071fb36db28cc6628",
+  "limits": [
+    "Review candidate only. Owner merge gate applies.",
+    "No registry publication, training, receipt signing or execution authority."
+  ]
+}
