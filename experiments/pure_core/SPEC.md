@@ -67,3 +67,20 @@ python -I -O -B -m unittest discover -s experiments/pure_core -p test_pure_core.
 
 These are original CPU-only synthetic tests, no third-party runtime dependencies,
 model, training, publication or production admission.
+
+
+## Finite mathematical reference (review only)
+
+The original integer cross-product oracle in reference_oracle.py evaluates a
+bounded grid of rational operand pairs independently from the interpreter's
+Fraction arithmetic, plus nested conditional cases and explicit missing/type
+controls. Each execution checks the result, declared labels, receipt digest and
+fuel/authority bounds. A deliberately incorrect value with a recomputed
+digest must be rejected by the comparison. The reference checks 6,699 cases
+per execution mode; it is not an independent reviewer, proof of general
+semantics, parser correctness, or a verified compiler.
+
+Design references (not reused code or endorsement):
+- https://compcert.org/man/manual001.html ? specifications and semantic preservation.
+- https://compcert.org/man/manual004.html ? reference interpretation and observable outcomes.
+- https://lean-lang.org/functional_programming_in_lean/Introduction/ ? pure typed computation.

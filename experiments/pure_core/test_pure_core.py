@@ -100,6 +100,14 @@ class Tests(unittest.TestCase):
         self.assertEqual(v["reason"],"NO_RETURN")
         self.assertEqual(v["labels"],["Synthetic","Unavailable"])
 
+    def test_finite_int_cross_product_reference(self):
+        from reference_oracle import compare_finite
+        observed=compare_finite()
+        self.assertEqual(observed["counts"],{"binary":4410,"branch":1029,"missing":630,"wrong_type":630})
+        self.assertEqual(observed["cases"],6699)
+        self.assertTrue(observed["negative_control_rejected"])
+        self.assertEqual(observed["authority"],"NONE")
+
     def test_actual_checker_agrees_on_declared_output_union(self):
         from readable_flow import check_readable
         for val in (self.value("def main(x):\n return x+1",(V(5,"Measured"),)),
