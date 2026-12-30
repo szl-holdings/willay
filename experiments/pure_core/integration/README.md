@@ -10,7 +10,7 @@ This original review fixture uses an existing benign COFFEE layered-medium
 example from the exact Quartet source. It checks the certificate using
 Quartet's transfer-matrix checker, retains declared assumptions and
 floating-point mode, then computes the sampled grid-point count in Willay
-using exact rational input representations. A11oy Code's pinned library
+from independently selected integer start/end indices (not binary floating-point endpoint division). A11oy Code's pinned library
 checks only label declarations, never executable Willay or numerical truth.
 The actual Khipu in-memory SHA-256 reference chain links these observations;
 the finite test checks head/depth and rejects mismatches. Signatures are
@@ -51,3 +51,29 @@ SciLean and its newer numerical projects: https://github.com/lecopivo/SciLean
 Materials Project's calculation/workflow provenance: https://docs.materialsproject.org/data-production/data-workflows
 These are design references, not dependencies, endorsements, copied
 implementations, or equivalence claims. The evidence is review-only.
+
+
+## Index and consumed-artifact review
+
+The independent transfer-matrix response is sampled on its declared grid and
+a separate group-by selector does not use COFFEE's producer band-selection
+routine. It chooses the widest contiguous qualifying run with earliest-start
+ties, and cross-checks reported band endpoints. The integer inclusive count
+is bounded by grid size. The original 263-point fixture and a fractional-step
+11-point model both pass; 1,022 binary masks of lengths 1?9 are compared
+against exhaustive enumeration of candidate intervals. GridWitness.lean
+proves inclusive count bounds, candidate membership, maximal count,
+validity and earliest tie for its abstract finite list selection. This is
+not a semantic refinement theorem for the Python selector or floating-point physics.
+
+The Code projection now binds an exact typed Willay receipt and fixture
+digest, plus the index witness digest. The Khipu bridge independently checks
+these fields before it records the projection. Two real, valid synthetic
+fixtures have very different counts but the same declaration label; both
+cross-fixture exchanges are rejected. This is structural consumed-artifact
+identity, not cryptographic producer authentication.
+
+Hosted evidence-flow adds the actual materials fixture and both fresh Lean
+proof files. A11oy/Khipu integration still requires existing independently
+reviewed Starlette/NumPy environments and has local-only test evidence until
+the separate lock and source qualification are complete.
