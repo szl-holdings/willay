@@ -67,34 +67,39 @@ class Program:
         require(sum(type(n) is ast.FunctionDef for n in nodes)==len(module.body),"NESTED_FUNCTION")
         self.source_sha256=sha(source.encode());self.functions=functions
     def run(self,function,inputs,fuel=MAX_FUEL):
-        require(type(function) is str and function in self.functions and type(inputs) is tuple and all(type(v) is Value for v in inputs),"INVALID_INPUT")
+        require(type(function) is str and function in self.functions and type(inputs) is tuple and len(inputs)<=8 and all(type(v) is Value for v in inputs),"INVALID_INPUT")
         require(type(fuel) is int and 1<=fuel<=MAX_FUEL,"INVALID_FUEL")
         engine=Engine(self.functions,fuel)
         result=engine.call(function,inputs,frozenset(),0)
-        body={"schema":"szl.willay.pure-core-fixture/v1","program_sha256":self.source_sha256,"function":function,"input_sha256":sha(canon([x.obj() for x in inputs])),"value":result.obj(),"steps":fuel-engine.fuel,"evidence_type":"DECLARED_PROVENANCE_ONLY","proof_verified":False,"measurement_verified":False,"execution_authority":"NONE","production_authority":"NONE","status":"REVIEW_ONLY"}
+        body={"schema":"szl.willay.pure-core-fixture/v1","program_sha256":self.source_sha256,"function":function,"input_sha256":sha(canon([x.obj() for x in inputs])),"value":result.obj(),"fuel_limit":fuel,"steps":fuel-engine.fuel,"evidence_type":"DECLARED_PROVENANCE_ONLY","proof_verified":False,"measurement_verified":False,"execution_authority":"NONE","production_authority":"NONE","status":"REVIEW_ONLY"}
         return {**body,"receipt_sha256":sha(canon(body))}
 class Engine:
-    def __init__(self,functions,fuel):self.functions=functions;self.fuel=fuel
+    def __init__(self,functions,fuel):self.functions=functions;self.fuel=fuel;self.observed=[]
     def tick(self):
         if self.fuel<=0:raise CoreError("FUEL_EXHAUSTED")
         self.fuel-=1
     def call(self,name,args,control,depth):
-        if depth>=MAX_DEPTH:return unavailable("CALL_DEPTH",control)
-        f=self.functions[name]
-        if len(args)!=len(f.args.args):return unavailable("CALL_ARITY",control)
         all_labels=control|frozenset().union(*(a.labels for a in args))
+        if depth>=MAX_DEPTH:return unavailable("CALL_DEPTH",all_labels)
+        f=self.functions[name]
+        if len(args)!=len(f.args.args):return unavailable("CALL_ARITY",all_labels)
         if any(a.data is None for a in args):return unavailable("INPUT_UNAVAILABLE",all_labels)
         env=dict(zip((a.arg for a in f.args.args),args))
+        self.observed.append(all_labels)
         try:
             result,active=self.block(f.body,env,all_labels,depth)
-            return tagged(result,active) if result is not None else unavailable("NO_RETURN",active)
+            return tagged(result,active) if result is not None else unavailable("NO_RETURN",active|self.observed[-1])
         except CoreError as e:
-            return unavailable(str(e),all_labels)
+            return unavailable(str(e),self.observed[-1])
+        finally:
+            self.observed.pop()
     def block(self,stmts,env,control,depth):
         for n in stmts:
             self.tick()
             if type(n) is ast.Assign:
-                env[n.targets[0].id]=tagged(self.expr(n.value,env,control,depth),control)
+                value=tagged(self.expr(n.value,env,control,depth),control)
+                if value.data is None:return value,control
+                env[n.targets[0].id]=value
             elif type(n) is ast.Return:
                 return tagged(self.expr(n.value,env,control,depth),control),control
             elif type(n) is ast.If:
@@ -106,6 +111,12 @@ class Engine:
             else:raise CoreError("UNSUPPORTED_STATEMENT")
         return None,control
     def expr(self,n,env,control,depth):
+        # On exceptional exits retain every evaluated operand/control label in this call.
+        self.observed[-1] |= control
+        result=self._expr(n,env,control,depth)
+        self.observed[-1] |= result.labels
+        return result
+    def _expr(self,n,env,control,depth):
         self.tick(); t=type(n)
         if t is ast.Constant:return Value(n.value if type(n.value) is bool else Fraction(n.value),control|{"Synthetic"})
         if t is ast.Name:return tagged(env[n.id],control) if n.id in env else unavailable("UNDEFINED_NAME",control)

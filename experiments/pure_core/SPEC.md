@@ -22,7 +22,10 @@ returns exact 110 for quantity 3 and price 40; labels track both data and
 conservatively tracked control dependencies. Labels are declared provenance,
 not verified evidence. No measurement, proof, signing, I/O or execution
 authority is inferred. Unknown/missing input, invalid arithmetic and exhausted
-fuel produce Unavailable, not a fabricated number.
+fuel produce Unavailable, not a fabricated number. Assignments fail closed on
+unavailable expressions (even unused ones); exceptional exits retain observed
+operand/control labels. The receipt binds the requested fuel limit separately
+from actual steps. Host entry accepts at most eight values.
 
 ## Scope
 
