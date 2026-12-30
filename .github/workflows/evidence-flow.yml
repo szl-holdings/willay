@@ -102,6 +102,8 @@ jobs:
           python -I -O -B -m unittest discover -s experiments/willay_graph_v2 -p test_ancestor_union.py
           python -I -B -m unittest discover -s experiments/synthetic_transfer_dsl -p test_semantic_dsl.py
           python -I -O -B -m unittest discover -s experiments/synthetic_transfer_dsl -p test_semantic_dsl.py
+          python -I -B -m unittest discover -s experiments/pure_core -p test_pure_core.py
+          python -I -O -B -m unittest discover -s experiments/pure_core -p test_pure_core.py
       - name: Independent Rust label algebra and cross-language parity
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
