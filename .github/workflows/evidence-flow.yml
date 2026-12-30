@@ -102,6 +102,23 @@ jobs:
           python -I -O -B -m unittest discover -s experiments/willay_graph_v2 -p test_ancestor_union.py
           python -I -B -m unittest discover -s experiments/synthetic_transfer_dsl -p test_semantic_dsl.py
           python -I -O -B -m unittest discover -s experiments/synthetic_transfer_dsl -p test_semantic_dsl.py
+          python -I -B -m unittest discover -s experiments/pure_core -p test_pure_core.py
+          python -I -O -B -m unittest discover -s experiments/pure_core -p test_pure_core.py
+      - name: Checkout pinned Quartet material reference (read only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: szl-holdings/szl-verified-frontier
+          ref: 7d3544d48155a0a4b974062a45b1f2fde9523872
+          path: quartet-review-source
+          persist-credentials: false
+      - name: Check material grid index witness in both Python modes
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d "$RUNNER_TEMP/willay-material.XXXXXX")"
+          script=experiments/pure_core/integration/materials_bridge.py
+          python -I -B "$script" --output-dir "$work" --quartet-root "$GITHUB_WORKSPACE/quartet-review-source" > "$work/normal.json"
+          python -I -O -B "$script" --output-dir "$work" --quartet-root "$GITHUB_WORKSPACE/quartet-review-source" > "$work/optimized.json"
+          cmp "$work/normal.json" "$work/optimized.json"
       - name: Independent Rust label algebra and cross-language parity
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
@@ -147,3 +164,18 @@ jobs:
             test "$(grep -Fxc "'Willay.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/dag-lean.txt")" -eq 1
           done
           if grep -q 'sorryAx' "$RUNNER_TEMP/dag-lean.txt"; then exit 1; fi
+
+      - name: Check actual Lutar carrier and Willay review/grid proofs
+        run: |
+          set -euo pipefail
+          proof_root="$(mktemp -d "$RUNNER_TEMP/willay-lean.XXXXXX")"
+          mkdir -p "$proof_root/Puriq/Formulas"
+          carrier="$proof_root/Puriq/Formulas/ProvedFormulas.lean"
+          curl --fail --silent --show-error --location --output "$carrier" "https://raw.githubusercontent.com/szl-holdings/lutar-lean/0629e96e037b1fc2700bbae7a2295942511502c9/Lutar/Puriq/Formulas/ProvedFormulas.lean"
+          echo "a9a79ec21074a5e4f8a542a0270050b36ba697654aef8da9cfa1a846ca95413d  $carrier" | sha256sum --check
+          (cd "$proof_root" && lean -o Puriq/Formulas/ProvedFormulas.olean Puriq/Formulas/ProvedFormulas.lean)
+          LEAN_PATH="$proof_root" lean -DwarningAsError=true experiments/pure_core/formal/WillayReview.lean | tee "$RUNNER_TEMP/willay-review-lean.txt"
+          lean -DwarningAsError=true experiments/pure_core/formal/GridWitness.lean | tee "$RUNNER_TEMP/willay-grid-lean.txt"
+          test "$(grep -Ec "^'SZL[.]WillayReview[.][^']+' depends on axioms: [[](propext|propext, Quot.sound)[]]$" "$RUNNER_TEMP/willay-review-lean.txt")" -eq 9
+          test "$(grep -Ec "^'SZL[.]WillayGrid[.][^']+' depends on axioms: [[](propext|propext, Quot.sound|propext, Classical.choice, Quot.sound)[]]$" "$RUNNER_TEMP/willay-grid-lean.txt")" -eq 8
+          if grep -q 'sorryAx' "$RUNNER_TEMP/willay-review-lean.txt" "$RUNNER_TEMP/willay-grid-lean.txt"; then exit 1; fi
